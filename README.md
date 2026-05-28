@@ -63,6 +63,38 @@ Xây dựng chatbot dòng lệnh tương tác dùng streaming để hiển thị
 
 ---
 
+### Bonus Task A: Triển khai `retry_with_backoff`
+Tạo hàm wrapper để thử lại một hàm nếu nó throw exception. Sử dụng exponential backoff: `delay = base_delay * 2^attempt`.
+
+**Tham số:**
+- `fn` (Callable): Hàm để thử lại
+- `max_retries` (int): Số lần thử tối đa (mặc định: 3)
+- `base_delay` (float): Thời gian chờ cơ bản (mặc định: 0.1s)
+
+**Trả về:** Kết quả của `fn()` nếu thành công, hoặc raise exception cuối cùng nếu hết lượt thử.
+
+---
+
+### Bonus Task B: Triển khai `batch_compare`
+Chạy `compare_models` trên nhiều prompt cùng một lúc và trả về danh sách kết quả so sánh.
+
+**Tham số:**
+- `prompts` (list[str]): Danh sách các prompt
+
+**Trả về:** `list[dict]` — mỗi item chứa kết quả từ `compare_models` cộng thêm key `"prompt"`.
+
+---
+
+### Bonus Task C: Triển khai `format_comparison_table`
+Định dạng danh sách kết quả so sánh thành bảng text có thể đọc được, với các cột: Prompt, GPT-4o Response, Mini Response, GPT-4o Latency, Mini Latency.
+
+**Tham số:**
+- `results` (list[dict]): Danh sách kết quả từ `batch_compare`
+
+**Trả về:** `str` — bảng định dạng sẵn.
+
+---
+
 ## Hướng Dẫn Nộp Bài
 
 ```bash
